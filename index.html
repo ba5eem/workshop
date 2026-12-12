@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en" data-theme="node">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#121711" />
+  <script>
+    try {
+      if (JSON.parse(localStorage.getItem('workshop-theme')) === 'light') {
+        document.documentElement.dataset.theme = 'light';
+        document.querySelector('meta[name="theme-color"]').content = '#f4f2ec';
+      }
+    } catch { /* Use Node mode when storage is unavailable. */ }
+  </script>
+  <meta name="description" content="Workshop by cyclebyte is a free, ad-free game for building and testing chain-reaction machines." />
+  <title>Workshop by cyclebyte</title>
+  <link rel="icon" href="/workshop.svg" type="image/svg+xml" />
+</head>
+<body>
+<svg class="svg-symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13.8 2 4 14h7l-.8 8L20 10h-7l.8-8Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1"/><rect x="13.5" y="3.5" width="7" height="7" rx="1"/><rect x="3.5" y="13.5" width="7" height="7" rx="1"/><rect x="13.5" y="13.5" width="7" height="7" rx="1"/></symbol>
+  <symbol id="i-cube" viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z M4 7.5l8 4.7 8-4.7M12 12.2V21"/></symbol>
+  <symbol id="i-volume" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5Zm4 4a4.5 4.5 0 0 1 0 6m2.5-8.5a8 8 0 0 1 0 11"/></symbol>
+  <symbol id="i-muted" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5Zm5 5 5 5m0-5-5 5"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4 2c-1 .6-1.5 1-1.5 2m0 3.3h.01"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol>
+  <symbol id="i-collapse" viewBox="0 0 24 24"><path d="M4 9h5V4m6 0v5h5M9 20v-5H4m11 5v-5h5"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.8c0-.7.8-1.1 1.4-.7l11 7.2a.9.9 0 0 1 0 1.4l-11 7.2c-.6.4-1.4 0-1.4-.7Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 5v5h5M4.8 10A7.5 7.5 0 1 1 5.2 16"/></symbol>
+  <symbol id="i-light" viewBox="0 0 24 24"><path d="M9 18h6m-5 3h4m-5-5c0-2.4-3-3.2-3-6a6 6 0 0 1 12 0c0 2.8-3 3.6-3 6"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></symbol>
+  <symbol id="i-pointer" viewBox="0 0 24 24"><path d="m5 3 14 9-6.4 1.2-3.2 5.9L5 3Z"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.2 4.2L19 6.5"/></symbol>
+  <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01m4 0h.01m4 0h.01m4 0h.01M6 14h.01m4 0h4m4 0h.01"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 5 4 10l5 5M4 10h10a5 5 0 0 1 0 10"/></symbol>
+  <symbol id="i-trace" viewBox="0 0 24 24"><path d="M3 16h4l3-8 4 10 3-6h4"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+</svg>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="brand" href="#workshop" aria-label="Workshop by cyclebyte home">
+      <span class="brand-mark"><svg class="icon"><use href="#i-bolt"/></svg></span>
+      <span class="brand-text">WORKSHOP<span class="brand-period">.</span><small>by cyclebyte</small><small class="brand-tagline">Free to play. No ads.</small></span>
+    </a>
+    <nav class="mode-nav" aria-label="Game mode">
+      <button class="mode-button is-current" id="workshop-mode" type="button" aria-pressed="true"><svg class="icon"><use href="#i-grid"/></svg> Challenges</button>
+      <button class="mode-button" id="sandbox-mode" type="button" aria-pressed="false"><svg class="icon"><use href="#i-cube"/></svg> Sandbox</button>
+    </nav>
+    <div class="header-actions">
+      <div class="theme-switch" role="group" aria-label="Appearance">
+        <button type="button" data-appearance="light" aria-pressed="false">Light</button>
+        <button type="button" data-appearance="node" aria-pressed="true">Node</button>
+      </div>
+      <button class="square-button sound-button" id="sound-toggle" type="button" aria-label="Enable sounds" title="Enable sounds" aria-pressed="false"><svg class="icon"><use href="#i-muted"/></svg></button>
+      <button class="help-button" id="help-open" type="button" aria-label="Tutorial" title="Tutorial"><svg class="icon"><use href="#i-help"/></svg><span>Tutorial</span></button>
+    </div>
+  </div>
+</header>
+
+<main id="workshop" class="workshop">
+  <section class="challenge-header" aria-labelledby="challenge-title">
+    <div class="challenge-intro">
+      <div class="challenge-kicker"><span class="challenge-index" id="challenge-index">CHALLENGE 01</span><span class="kicker-divider"></span><span id="challenge-difficulty">BEGINNER</span><span class="world-name" id="world-name"></span></div>
+      <h1 id="challenge-title">The First Drop</h1>
+      <p class="challenge-objective" id="challenge-objective">Guide the ball into the catch basket.</p>
+    </div>
+  </section>
+
+  <div class="campaign-bar" aria-label="Progress and workshop tools">
+    <div class="campaign-stats">
+      <button id="campaign-progress" class="campaign-stat" type="button" aria-label="Open campaign progress"><span>Campaign</span><strong id="campaign-clears">0 / 16</strong></button>
+      <div class="campaign-stat"><span>Score</span><strong id="campaign-score">0</strong></div>
+      <button id="shop-open" class="campaign-stat" type="button"><span>Parts Shop</span><strong id="credit-balance">0 cr</strong></button>
+      <div class="difficulty-switch theme-switch" id="difficulty-switch" role="group" aria-label="Challenge difficulty">
+        <button type="button" data-challenge-mode="easy" aria-pressed="false" title="Start with the original setup">Easy</button>
+        <button type="button" data-challenge-mode="hard" aria-pressed="true" title="Start with just the ball and target">Hard</button>
+      </div>
+    </div>
+    <div class="campaign-actions">
+      <nav class="level-nav" id="level-nav" aria-label="Challenge navigation">
+        <button id="previous-level" class="square-button level-arrow" type="button" aria-label="Previous challenge"><svg class="icon"><use href="#i-left"/></svg></button>
+        <button id="level-browser" class="level-browser" type="button" aria-label="Browse challenges" aria-haspopup="dialog"><span id="level-count" class="level-count">01 <span>/ 16</span></span><svg class="icon"><use href="#i-down"/></svg></button>
+        <button id="next-level" class="square-button level-arrow" type="button" aria-label="Next challenge"><svg class="icon"><use href="#i-right"/></svg></button>
+      </nav>
+      <a class="campaign-stat foundry-link" href="#foundry"><span>Part Foundry</span><svg class="icon"><use href="#i-cube"/></svg></a>
+    </div>
+  </div>
+
+  <div class="workspace-grid">
+    <div class="board-column">
+    <section class="board-section" aria-label="Machine assembly">
+      <div class="stage" id="stage">
+        <div class="world-art" aria-hidden="true"></div>
+        <div class="stage-grid" aria-hidden="true"></div>
+        <div class="stage-vignette" aria-hidden="true"></div>
+        <div class="stage-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <canvas id="machine-canvas" class="machine-canvas" aria-label="Three-dimensional physics board"></canvas>
+        <div class="stage-top">
+          <span class="stage-label"><span class="stage-dot"></span> ASSEMBLY VIEW</span>
+          <div class="stage-actions">
+            <button class="square-button stage-run" id="stage-run" type="button" aria-label="Run machine"><svg class="icon"><use href="#i-play"/></svg></button>
+            <button class="stage-expand square-button" id="expand-stage" type="button" title="Enlarge board" aria-label="Enlarge board"><svg class="icon"><use href="#i-expand"/></svg></button>
+          </div>
+        </div>
+        <div class="board-overlays" id="board-overlays">
+          <div class="world-label goal-label" id="goal-label"><span></span> TARGET</div>
+          <div class="slot-guide" id="slot-guide" hidden>
+            <button id="place-in-slot" type="button" class="world-slot" title="Place a part here" aria-label="Place selected part in highlighted slot"><span>+</span></button>
+            <span class="slot-label" id="slot-label">PLACE PART HERE</span>
+          </div>
+          <div class="placed-labels" id="placed-labels"></div>
+        </div>
+        <div class="stage-bottom">
+          <span class="stage-coordinates" id="stage-state" aria-hidden="true"><i></i> BUILD</span>
+          <span class="stage-gravity" id="stage-gravity">↓ Gravity</span><span class="stage-scale" aria-hidden="true"><i></i> 1 m</span>
+        </div>
+      </div>
+      <div class="board-toolbar">
+        <div class="build-status">
+          <div id="status-dot" class="status-dot"></div>
+          <div><div class="status-title" id="status-title">BUILD MODE</div><div class="status-detail" id="status-detail" role="status">Select a part to build</div></div>
+        </div>
+        <div class="run-actions">
+          <button class="button button-secondary undo-button" id="undo-machine" type="button" aria-label="Undo edit" title="Undo edit (Ctrl or Cmd + Z)" disabled><svg class="icon"><use href="#i-undo"/></svg></button>
+          <button class="button button-secondary" id="reset-machine" type="button"><svg class="icon"><use href="#i-reset"/></svg><span>Reset</span></button>
+          <button class="button button-primary" id="run-machine" type="button"><svg class="icon"><use href="#i-play"/></svg><span>Run machine</span></button>
+        </div>
+      </div>
+      <div id="run-result" class="run-result" hidden></div>
+    </section>
+      <section class="command-terminal" aria-label="Terminal">
+        <div id="terminal-output" class="terminal-output" role="log" aria-label="Command output"></div>
+        <form id="terminal-form" class="terminal-form">
+          <label for="terminal-input"><span aria-hidden="true">❯</span><span class="visually-hidden">Workshop command</span></label>
+          <input id="terminal-input" placeholder="/add ramp   ·   /help" type="text" autocomplete="off" spellcheck="false" autocapitalize="off" />
+          <button type="submit" aria-label="Execute command">↵</button>
+        </form>
+      </section>
+
+
+    </div>
+    <aside class="workshop-sidebar" aria-label="Workshop tools">
+      <section class="inventory" aria-labelledby="parts-heading">
+        <div class="inventory-top">
+          <span class="inventory-icon"><svg class="icon"><use href="#i-cube"/></svg></span>
+          <div><h2 id="parts-heading">Parts bin</h2><p>Pick a part to build your machine.</p></div>
+        </div>
+        <div class="inventory-filter" aria-label="Parts filter" role="group"><button id="parts-ready" type="button" aria-pressed="true">Available</button><button id="parts-all" type="button" aria-pressed="false">All parts</button>
+          <select id="part-category" aria-label="Part category">
+            <option value="all">Any type</option><option value="route">Balls &amp; routes</option>
+            <option value="motion">Motion</option><option value="signals">Signals &amp; fields</option>
+            <option value="custom">Custom</option>
+          </select>
+        </div>
+        <p id="part-note" class="part-note" hidden></p>
+        <div class="parts-grid" id="parts-grid"></div>
+        <div class="inventory-foot"><svg class="icon"><use href="#i-pointer"/></svg><span>Drag a part or select it to place</span></div>
+      </section>
+      <section class="gravity-panel" id="gravity-panel" aria-labelledby="gravity-heading" hidden>
+        <div class="console-top"><h2 id="gravity-heading">Gravity engine</h2><output id="gravity-value" for="gravity-power">10.8 m/s²</output></div>
+        <div class="gravity-directions" role="group" aria-label="Initial gravity direction">
+          <button type="button" data-gravity="left" aria-label="Gravity left">←</button>
+          <button type="button" data-gravity="up" aria-label="Gravity up">↑</button>
+          <button type="button" data-gravity="down" aria-label="Gravity down" aria-pressed="true">↓</button>
+          <button type="button" data-gravity="right" aria-label="Gravity right">→</button>
+        </div>
+        <label for="gravity-power">Strength <input type="range" id="gravity-power" min="2" max="18" step=".1" value="10.8"></label>
+      </section>
+      <section class="hint-card" aria-labelledby="hint-heading">
+        <div class="hint-intro">
+          <span class="hint-icon"><svg class="icon"><use href="#i-light"/></svg></span>
+          <div><h2 id="hint-heading">Need a hand?</h2><p id="hint-text">Get a nudge in the right direction.</p></div>
+        </div>
+        <button class="hint-button" id="hint-button" type="button" aria-expanded="false">Show hint<svg class="icon"><use href="#i-arrow"/></svg></button>
+      </section>
+      <section class="run-console" aria-labelledby="console-heading">
+        <div class="console-top">
+          <h2 id="console-heading"><svg class="icon"><use href="#i-trace"/></svg> Test console</h2>
+          <div class="console-actions">
+            <button id="playback-speed" class="console-chip" type="button" aria-label="Half-speed playback" aria-pressed="false" title="Switch playback speed">1×</button>
+            <button id="toggle-trace" class="console-chip" type="button" aria-pressed="true" title="Show the ball's path after a test">Path</button>
+          </div>
+        </div>
+        <dl class="console-stats">
+          <div><dt>Time</dt><dd id="test-time">—</dd></div>
+          <div><dt>Impacts</dt><dd id="test-impacts">—</dd></div>
+        </dl>
+      </section>
+    </aside>
+  </div>
+
+  <footer class="workshop-footer">
+    <span class="footer-label"><svg class="icon"><use href="#i-keyboard"/></svg> KEYBOARD SHORTCUTS</span>
+    <div class="shortcut-list"><span><kbd>Space</kbd> Run / stop</span><span><kbd>R + ← / →</kbd> Rotate</span><span><kbd>↑↓←→</kbd> Nudge</span><span><kbd>Del</kbd> Remove</span></div>
+  </footer>
+</main>
+
+<main class="workshop extra-page" id="tutorial-page" aria-labelledby="tutorial-title" hidden>
+  <a class="back-link" href="#workshop">← Back to Workshop</a>
+  <h1 id="tutorial-title" tabindex="-1">Flight manual</h1>
+  <p>Build a chain reaction one interaction at a time.</p>
+  <div class="lesson-grid">
+    <article class="lesson-card"><img src="/parts/ramp.png" alt="" width="160" height="108"><h2>Place and test</h2><p>Place parts on the board and run the machine. Hard starts with just the ball and target. Use Easy if you want the original starter setup, or turn on Show hint for a suggested placement. The ball needs to enter the open side of the basket.</p><button type="button" data-lesson="first-drop" class="button button-primary">Play the first lesson</button></article>
+    <article class="lesson-card"><img src="/parts/spring.png" alt="" width="160" height="108"><h2>Adjust your build</h2><p>Select a part and hold <kbd>R</kbd> while pressing <kbd>←</kbd> or <kbd>→</kbd>. The on-board rotate buttons do the same on touch screens. Use Undo to reverse an edit.</p><button type="button" data-lesson="spring-loaded" class="button button-secondary">Practice with a spring</button></article>
+    <article class="lesson-card"><img src="/parts/gravity.png" alt="" width="160" height="108"><h2>Change gravity</h2><p>Use the Gravity Engine in Sandbox to set the starting direction and strength. A Gravity Pad redirects the fall when the ball hits it. Its arrow shows the new direction.</p><button type="button" data-lesson="sandbox" class="button button-secondary">Try the Gravity Engine</button></article>
+    <article class="lesson-card"><h2>Earn and upgrade</h2><p>Clear a challenge to earn 80 credits. A silver medal adds 15 and gold adds 30. Faster runs, fewer parts and solving without a hint improve your score. You earn the difference when you improve a medal.</p><button type="button" data-lesson="shop" class="button button-secondary">Browse the Parts Shop</button></article>
+    <article class="lesson-card"><h2>Use the terminal</h2><p><code>/add ramp</code> selects a ramp. With hints on, it places the ramp in its matching highlighted slot. Add coordinates for exact grid placement. Use <code>/run</code>, <code>/undo</code> and <code>/help</code> to test and edit from the prompt.</p></article>
+    <article class="lesson-card"><h2>Make a part</h2><p>Pick a mechanism, then set its size, color, and power. Parts you make show up in your Sandbox bin.</p><a class="button button-secondary" href="#foundry">Open the Part Foundry</a></article>
+  </div>
+</main>
+<main class="workshop extra-page" id="foundry-page" aria-labelledby="foundry-title" hidden>
+  <a class="back-link" href="#workshop">← Back to Workshop</a>
+  <h1 id="foundry-title" tabindex="-1">Part Foundry</h1>
+  <p>Design a part and test it in Sandbox.</p>
+  <div class="foundry-grid">
+    <form id="foundry-form" class="lesson-card foundry-form">
+      <label for="part-name">Name <input id="part-name" required maxlength="24" placeholder="My custom rail"></label>
+      <label for="part-base">Mechanism <select id="part-base"></select></label>
+      <label for="part-color">Finish <input type="color" id="part-color" value="#73c9f2"></label>
+      <label for="part-length">Length <output id="foundry-length" for="part-length">2.40 m</output><input type="range" id="part-length" min=".65" max="4" step=".05" value="2.4"></label>
+      <label id="power-control" for="part-power">Power <output id="foundry-power" for="part-power">100%</output><input type="range" id="part-power" min=".6" max="1.4" step=".05" value="1"></label>
+      <button type="submit" class="button button-primary">Save to Sandbox</button>
+      <p id="foundry-status" role="status"></p>
+    </form>
+    <section class="lesson-card foundry-preview"><h2>Preview</h2><div class="custom-preview" aria-hidden="true"><div id="part-preview" class="foundry-cube">
+      <span class="cube-face cube-front"><svg class="icon"><use href="#i-cube"/></svg></span>
+      <span class="cube-face cube-back"></span><span class="cube-face cube-left"></span>
+      <span class="cube-face cube-right"></span><span class="cube-face cube-top"></span>
+      <span class="cube-face cube-bottom"></span>
+    </div></div><p id="part-description"></p><button id="foundry-sandbox" type="button" class="button button-secondary">Open Sandbox</button><h2>Saved parts</h2><ul id="custom-list"></ul></section>
+  </div>
+</main>
+<dialog id="shop-dialog" class="help-dialog shop-dialog" aria-labelledby="shop-title">
+  <div class="dialog-heading"><span class="brand-mark"><svg class="icon"><use href="#i-cube"/></svg></span><h2 id="shop-title">Parts Shop</h2><button class="square-button" id="shop-close" type="button" aria-label="Close Parts Shop"><svg class="icon"><use href="#i-close"/></svg></button></div>
+  <p class="shop-intro"><span id="shop-balance"></span> · Try every part in Sandbox. Unlock parts here to use them in challenges.</p>
+  <div id="shop-items" class="shop-items"></div>
+  <p class="shop-status" id="shop-status" role="status"></p>
+</dialog>
+<dialog id="challenges-dialog" class="help-dialog challenge-dialog" aria-labelledby="challenge-dialog-heading">
+  <div class="dialog-heading">
+    <span class="brand-mark"><svg class="icon"><use href="#i-grid"/></svg></span>
+    <h2 id="challenge-dialog-heading">Challenges</h2>
+    <button class="square-button" id="challenges-close" type="button" aria-label="Close challenges"><svg class="icon"><use href="#i-close"/></svg></button>
+  </div>
+  <div class="challenge-progress"><span id="challenge-progress-text"></span><progress id="challenge-progress-bar" value="0" max="16" aria-label="Challenges completed"></progress></div>
+  <p id="campaign-lock-note" class="shop-status" role="status"></p>
+  <div id="challenge-list" class="challenge-list"></div>
+</dialog>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
