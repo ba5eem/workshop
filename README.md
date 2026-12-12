@@ -4,7 +4,7 @@ Build a machine that gets a ball into a basket. Drop in a ramp, let a switch sta
 
 **Free to play. No ads. No tracking.**
 
-[Play Workshop](https://polite-wave-08291e810.3.azurestaticapps.net/) · [Tutorial](https://polite-wave-08291e810.3.azurestaticapps.net/#tutorial) · [cyclebyte.dev](https://cyclebyte.dev/)
+[Play Workshop](https://workshop.cyclebyte.dev/) · [Tutorial](https://polite-wave-08291e810.3.azurestaticapps.net/#tutorial) · [cyclebyte.dev](https://cyclebyte.dev/)
 
 ![The First Drop in Light mode. Two ramps guide the ball into a red basket, with its path traced across the assembly board.](docs/screenshots/challenge.webp)
 
