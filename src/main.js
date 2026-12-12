@@ -868,7 +868,9 @@ modeButtons.challenges.addEventListener('click', () => {
   else openChallengeBrowser();
 });
 modeButtons.sandbox.addEventListener('click', () => { if (level !== SANDBOX) openLevel(SANDBOX); });
-document.querySelector('.brand').addEventListener('click', () => { if (level === SANDBOX) openLevel(LEVELS[levelIndex]); });
+for (const link of document.querySelectorAll('.brand-home')) {
+  link.addEventListener('click', () => { if (level === SANDBOX) openLevel(LEVELS[levelIndex]); });
+}
 for (const button of document.querySelectorAll('[data-challenge-mode]')) {
   button.addEventListener('click', () => {
     const mode = button.dataset.challengeMode;

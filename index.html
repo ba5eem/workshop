@@ -12,7 +12,7 @@
       }
     } catch { /* Use Node mode when storage is unavailable. */ }
   </script>
-  <meta name="description" content="Workshop by cyclebyte is a free, ad-free game for building and testing chain-reaction machines." />
+  <meta name="description" content="Workshop by cyclebyte is a free chain-reaction puzzle game with no ads or tracking." />
   <title>Workshop by cyclebyte</title>
   <link rel="icon" href="/workshop.svg" type="image/svg+xml" />
 </head>
@@ -45,10 +45,14 @@
 
 <header class="masthead">
   <div class="masthead-inner">
-    <a class="brand" href="#workshop" aria-label="Workshop by cyclebyte home">
-      <span class="brand-mark"><svg class="icon"><use href="#i-bolt"/></svg></span>
-      <span class="brand-text">WORKSHOP<span class="brand-period">.</span><small>by cyclebyte</small><small class="brand-tagline">Free to play. No ads.</small></span>
-    </a>
+    <div class="brand">
+      <a class="brand-mark brand-home" href="#workshop" aria-label="Workshop home"><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg></a>
+      <div class="brand-text">
+        <a class="brand-name brand-home" href="#workshop">WORKSHOP<span class="brand-period">.</span></a>
+        <a class="brand-byline" href="https://cyclebyte.dev/" aria-label="cyclebyte portfolio">by cyclebyte</a>
+        <small class="brand-tagline">Free to play. No ads. No tracking. Open source.</small>
+      </div>
+    </div>
     <nav class="mode-nav" aria-label="Game mode">
       <button class="mode-button is-current" id="workshop-mode" type="button" aria-pressed="true"><svg class="icon"><use href="#i-grid"/></svg> Challenges</button>
       <button class="mode-button" id="sandbox-mode" type="button" aria-pressed="false"><svg class="icon"><use href="#i-cube"/></svg> Sandbox</button>
